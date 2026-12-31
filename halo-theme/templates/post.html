@@ -2,72 +2,72 @@
 <html xmlns:th="https://www.thymeleaf.org" xmlns:halo="https://www.halo.run"
       th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
 <head><th:block th:fragment="head">
-  <title th:text="|\u0024{post.spec.title} - \u0024{site.title}|">文章 - 站点</title>
-  <th:block th:if="\u0024{theme.config.seo.enable_metadata}">
-    <link rel="canonical" th:href="\u0024{site.url + post.status.permalink}" />
+  <title th:text="|${post.spec.title} - ${site.title}|">文章 - 站点</title>
+  <th:block th:if="${theme.config.seo.enable_metadata}">
+    <link rel="canonical" th:href="${site.url + post.status.permalink}" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" th:content="\u0024{post.spec.title}" />
-    <meta property="og:url" th:content="\u0024{site.url + post.status.permalink}" />
-    <meta property="og:description" th:content="\u0024{post.status.excerpt}" />
-    <meta th:if="\u0024{post.spec.cover ?: site.logo}" property="og:image" th:content="\u0024{post.spec.cover ?: site.logo}" />
+    <meta property="og:title" th:content="${post.spec.title}" />
+    <meta property="og:url" th:content="${site.url + post.status.permalink}" />
+    <meta property="og:description" th:content="${post.status.excerpt}" />
+    <meta th:if="${post.spec.cover ?: site.logo}" property="og:image" th:content="${post.spec.cover ?: site.logo}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" th:content="\u0024{post.spec.title}" />
-    <meta name="twitter:description" th:content="\u0024{post.status.excerpt}" />
-    <meta th:if="\u0024{post.spec.cover ?: site.logo}" name="twitter:image" th:content="\u0024{post.spec.cover ?: site.logo}" />
+    <meta name="twitter:title" th:content="${post.spec.title}" />
+    <meta name="twitter:description" th:content="${post.status.excerpt}" />
+    <meta th:if="${post.spec.cover ?: site.logo}" name="twitter:image" th:content="${post.spec.cover ?: site.logo}" />
   </th:block>
 </th:block></head>
 <th:block th:fragment="content">
   <article class="article">
     <header class="article-header">
-      <h1 th:text="\u0024{post.spec.title}">文章标题</h1>
+      <h1 th:text="${post.spec.title}">文章标题</h1>
       <p class="article-meta">
-        <time th:if="\u0024{post.spec.publishTime}" th:datetime="\u0024{post.spec.publishTime}" th:text="\u0024{#temporals.format(post.spec.publishTime, 'yyyy-MM-dd HH:mm')}"></time>
-        <span th:if="\u0024{post.owner != null}" th:text="| · \u0024{post.owner.displayName}|"></span>
+        <time th:if="${post.spec.publishTime}" th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd HH:mm')}"></time>
+        <span th:if="${post.owner != null}" th:text="| · ${post.owner.displayName}|"></span>
       </p>
-      <img class="article-cover" th:if="\u0024{post.spec.cover}" th:src="\u0024{post.spec.cover}" th:alt="\u0024{post.spec.title}" />
-      <dl class="article-stats" th:if="\u0024{theme.config.features.show_post_stats and post.stats != null}">
-        <div th:if="\u0024{post.stats.visit != null}"><dt>阅读</dt><dd th:text="\u0024{post.stats.visit}">0</dd></div>
-        <div th:if="\u0024{post.stats.upvote != null}"><dt>点赞</dt><dd th:text="\u0024{post.stats.upvote}">0</dd></div>
-        <div th:if="\u0024{post.stats.comment != null}"><dt>评论</dt><dd th:text="\u0024{post.stats.comment}">0</dd></div>
+      <img class="article-cover" th:if="${post.spec.cover}" th:src="${post.spec.cover}" th:alt="${post.spec.title}" />
+      <dl class="article-stats" th:if="${theme.config.features.show_post_stats and post.stats != null}">
+        <div th:if="${post.stats.visit != null}"><dt>阅读</dt><dd th:text="${post.stats.visit}">0</dd></div>
+        <div th:if="${post.stats.upvote != null}"><dt>点赞</dt><dd th:text="${post.stats.upvote}">0</dd></div>
+        <div th:if="${post.stats.comment != null}"><dt>评论</dt><dd th:text="${post.stats.comment}">0</dd></div>
       </dl>
-      <ul class="article-taxonomy" th:if="\u0024{!#lists.isEmpty(post.categories)}">
-        <li th:each="category : \u0024{post.categories}">
-          <a th:href="@{\u0024{category.status.permalink}}" th:text="\u0024{category.spec.displayName}">分类</a>
+      <ul class="article-taxonomy" th:if="${!#lists.isEmpty(post.categories)}">
+        <li th:each="category : ${post.categories}">
+          <a th:href="@{${category.status.permalink}}" th:text="${category.spec.displayName}">分类</a>
         </li>
       </ul>
-      <ul class="article-taxonomy" th:if="\u0024{!#lists.isEmpty(post.tags)}">
-        <li th:each="tag : \u0024{post.tags}">
-          <a th:href="@{\u0024{tag.status.permalink}}" th:text="\u0024{tag.spec.displayName}">标签</a>
+      <ul class="article-taxonomy" th:if="${!#lists.isEmpty(post.tags)}">
+        <li th:each="tag : ${post.tags}">
+          <a th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}">标签</a>
         </li>
       </ul>
     </header>
-    <div class="article-content halo-content" th:utext="\u0024{post.content.content}"></div>
+    <div class="article-content halo-content" th:utext="${post.content.content}"></div>
   </article>
 
   <nav class="post-navigation" aria-label="文章导航"
-       th:with="cursor=\u0024{postFinder.cursorByCategory(post.metadata.name)}"
-       th:if="\u0024{cursor.hasPrevious() or cursor.hasNext()}">
+       th:with="cursor=${postFinder.cursorByCategory(post.metadata.name)}"
+       th:if="${cursor.hasPrevious() or cursor.hasNext()}">
     <a class="post-navigation__item post-navigation__item--previous"
-       th:if="\u0024{cursor.hasPrevious()}" th:href="@{\u0024{cursor.previous.status.permalink}}">
-      <span>上一篇</span><strong th:text="\u0024{cursor.previous.spec.title}">上一篇文章</strong>
+       th:if="${cursor.hasPrevious()}" th:href="@{${cursor.previous.status.permalink}}">
+      <span>上一篇</span><strong th:text="${cursor.previous.spec.title}">上一篇文章</strong>
     </a>
     <a class="post-navigation__item post-navigation__item--next"
-       th:if="\u0024{cursor.hasNext()}" th:href="@{\u0024{cursor.next.status.permalink}}">
-      <span>下一篇</span><strong th:text="\u0024{cursor.next.spec.title}">下一篇文章</strong>
+       th:if="${cursor.hasNext()}" th:href="@{${cursor.next.status.permalink}}">
+      <span>下一篇</span><strong th:text="${cursor.next.spec.title}">下一篇文章</strong>
     </a>
   </nav>
 
-  <section class="related-posts" th:if="\u0024{theme.config.features.show_related_posts and !#lists.isEmpty(post.spec.categories)}"
-           th:with="related=\u0024{postFinder.list({page: 1, size: 6, categoryName: post.spec.categories[0]})}">
+  <section class="related-posts" th:if="${theme.config.features.show_related_posts and !#lists.isEmpty(post.spec.categories)}"
+           th:with="related=${postFinder.list({page: 1, size: 6, categoryName: post.spec.categories[0]})}">
     <h2>相关文章</h2>
     <ul>
-      <li th:each="item : \u0024{related.items}" th:if="\u0024{item.metadata.name != post.metadata.name}">
-        <a th:href="@{\u0024{item.status.permalink}}" th:text="\u0024{item.spec.title}">相关文章</a>
+      <li th:each="item : ${related.items}" th:if="${item.metadata.name != post.metadata.name}">
+        <a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">相关文章</a>
       </li>
     </ul>
   </section>
 
-  <section class="comment-section" th:if="\u0024{haloCommentEnabled}">
-    <halo:comment group="content.halo.run" kind="Post" th:attr="name=\u0024{post.metadata.name}" />
+  <section class="comment-section" th:if="${haloCommentEnabled}">
+    <halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" />
   </section>
 </th:block></html>
