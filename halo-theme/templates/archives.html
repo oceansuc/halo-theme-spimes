@@ -3,11 +3,9 @@
       th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
 <head><th:block th:fragment="head">
   <title th:text="|文章归档 - ${site.title}|">文章归档</title>
-  <th:block th:if="${theme.config.seo.enable_metadata and archives.page == 1}">
-    <link rel="canonical" th:href="@{${site.url + site.routes.archivesUri}}" />
+  <th:block th:if="${theme.config.seo.enable_metadata}">
     <meta property="og:type" content="website" />
     <meta property="og:title" th:content="|文章归档 - ${site.title}|" />
-    <meta property="og:url" th:content="${site.url + site.routes.archivesUri}" />
   </th:block>
 </th:block></head>
 <th:block th:fragment="content">
