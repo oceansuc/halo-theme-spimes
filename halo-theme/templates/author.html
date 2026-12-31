@@ -4,7 +4,7 @@
 <head><th:block th:fragment="head">
   <title th:text="|${author.spec.displayName} - ${site.title}|">作者 - 站点</title>
   <th:block th:if="${theme.config.seo.enable_metadata}">
-    <link rel="canonical" th:href="${site.url + author.status.permalink}" />
+    <link rel="canonical" th:href="@{${site.url + author.status.permalink}}" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" th:content="${author.spec.displayName}" />
     <meta property="og:url" th:content="${site.url + author.status.permalink}" />
