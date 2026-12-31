@@ -6,7 +6,7 @@
       </a>
       <div class="post-card__body">
         <h2><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">文章标题</a></h2>
-        <p class="post-card__summary" th:text="${post.spec.excerpt}">文章摘要</p>
+        <p class="post-card__summary" th:text="${post.status.excerpt}">文章摘要</p>
         <time th:if="${post.spec.publishTime}" th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd')}"></time>
       </div>
     </article>
