@@ -5,14 +5,8 @@ metadata:
 spec:
   forms:
     - group: basic
-      label: 基础设置
+      label: 基础外观
       formSchema:
-        - $formkit: text
-          name: logo_url
-          label: Logo 地址（留空时使用 Halo 站点 Logo）
-        - $formkit: text
-          name: subtitle
-          label: 首页副标题
         - $formkit: color
           name: accent_color
           label: 强调色
@@ -41,4 +35,16 @@ spec:
           name: show_post_stats
           label: 显示文章阅读量、点赞数和评论数
           help: 仅展示 Halo 原生返回的统计值，不提供自定义点赞交互。
+          value: true
+        - $formkit: checkbox
+          name: show_related_posts
+          label: 显示相关文章
+          value: true
+    - group: seo
+      label: SEO 与社交分享
+      formSchema:
+        - $formkit: checkbox
+          name: enable_metadata
+          label: 输出 canonical、Open Graph 和 Twitter Card
+          help: Halo 已自动注入 description、keywords 和 robots；如其他插件负责社交元数据，可关闭此项避免重复。
           value: true
