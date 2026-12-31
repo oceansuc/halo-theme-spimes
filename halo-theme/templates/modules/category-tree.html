@@ -1,0 +1,8 @@
+<ul xmlns:th="https://www.thymeleaf.org" th:fragment="tree(categories)" class="category-tree">
+  <li th:each="category : ${categories}">
+    <a th:href="@{${category.status.permalink}}" th:text="${category.spec.displayName}">分类</a>
+    <th:block th:if="${not #lists.isEmpty(category.children)}">
+      <th:block th:replace="~{modules/category-tree :: tree(categories=${category.children})}"></th:block>
+    </th:block>
+  </li>
+</ul>
