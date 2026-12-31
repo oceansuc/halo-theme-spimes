@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:lang="${#locale.toLanguageTag}"
+      th:fragment="html (head, content)">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title th:if="${head == null}" th:text="${site.title}">Spimes</title>
+  <th:block th:replace="${head}" th:if="${head != null}"></th:block>
+  <link rel="stylesheet" th:href="@{/assets/css/spimes.css}" />
+  <style th:inline="css">:root{--spimes-accent:[[ ${theme.config.basic.accent_color ?: '#29a9d8'} ]]}</style>
+  <script defer th:src="@{/assets/js/spimes.js}"></script>
+</head>
+<body>
+<header class="site-header"><div class="site-header__inner">
+  <a class="site-brand" th:href="@{/}">
+    <img th:if="${theme.config.basic.logo_url}" th:src="${theme.config.basic.logo_url}" alt="" />
+    <span th:text="${site.title}">Spimes</span>
+  </a>
+  <p class="site-subtitle" th:if="${theme.config.basic.subtitle}" th:text="${theme.config.basic.subtitle}"></p>
+  <nav class="site-nav" aria-label="主导航">
+    <a th:href="@{/}">首页</a><a th:href="@{/archives}">归档</a>
+    <a th:href="@{/categories}">分类</a><a th:href="@{/tags}">标签</a>
+  </nav>
+</div></header>
+<main class="site-main">
+  <div class="site-layout" th:classappend="${theme.config.basic.layout == 'cards' ? ' site-layout--cards' : ''}">
+    <section class="site-content"><th:block th:replace="${content}"></th:block></section>
+    <aside class="site-sidebar" th:if="${theme.config.features.show_sidebar}">
+      <section class="sidebar-panel"><h2>站点信息</h2><p th:text="${site.title}">站点标题</p></section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><p>Powered by <a href="https://halo.run">Halo</a></p></footer>
+</body></html>
