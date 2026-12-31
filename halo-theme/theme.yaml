@@ -13,5 +13,5 @@ spec:
   issues: "https://github.com/oceansuc/halo-theme-spimes/issues"
   settingName: theme-spimes-setting
   configMapName: theme-spimes-configMap
-  version: 0.1.0-alpha
+  version: 0.2.0-alpha
   requires: ">=2.28.1"
