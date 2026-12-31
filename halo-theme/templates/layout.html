@@ -4,53 +4,152 @@
       th:fragment="html (head, content)">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
   <title th:if="${head == null}" th:text="${site.title}">Spimes</title>
   <th:block th:replace="${head}" th:if="${head != null}"></th:block>
   <link rel="stylesheet" th:href="@{/assets/spimes-original/src/css/Remix/remixicon.css}" />
   <link rel="stylesheet" th:href="@{/assets/css/spimes.css}" />
   <script defer th:src="@{/assets/js/spimes.js}"></script>
 </head>
-<body th:style="|--spimes-accent: ${theme.config.basic.accent_color ?: '#29a9d8'}|">
-<header class="site-header"><div class="site-header__inner">
-  <a class="site-brand" th:href="@{/}">
-    <picture th:if="${site.logo}"><source media="(prefers-color-scheme: dark)" th:srcset="${site.darkLogo}" /><img th:src="${site.logo}" th:alt="${site.title}" /></picture>
-    <span th:text="${site.title}">Spimes</span>
-  </a>
-  <p class="site-subtitle" th:if="${site.subtitle}" th:text="${site.subtitle}"></p>
-  <nav class="site-nav" aria-label="主导航">
-    <a th:href="@{/}">首页</a><a th:href="@{${site.routes.archivesUri}}">归档</a>
-    <a th:href="@{${site.routes.categoriesUri}}">分类</a><a th:href="@{${site.routes.tagsUri}}">标签</a>
-  </nav>
-</div></header>
-<main class="site-main">
-  <div class="site-layout" th:classappend="${theme.config.basic.layout == 'cards' ? ' site-layout--cards' : ''}">
-    <section class="site-content"><th:block th:replace="${content}"></th:block></section>
-    <aside class="site-sidebar" th:if="${theme.config.features.show_sidebar}">
-      <section class="sidebar-panel"><h2>站点信息</h2><p th:text="${site.title}">站点标题</p></section>
-      <section class="sidebar-panel" th:if="${theme.config.features.show_site_stats}"
-               th:with="stats=${siteStatsFinder.getStats()}">
-        <h2>站点统计</h2>
-        <dl class="site-stats">
-          <div><dt>访问量</dt><dd th:text="${stats.visit}">0</dd></div>
-          <div><dt>文章</dt><dd th:text="${stats.post}">0</dd></div>
-          <div><dt>分类</dt><dd th:text="${stats.category}">0</dd></div>
-          <div><dt>评论</dt><dd th:text="${stats.comment}">0</dd></div>
-        </dl>
-      </section>
-      <section class="sidebar-panel" th:if="${theme.config.features.show_tag_cloud}"
-               th:with="sidebarTags=${tagFinder.list(1, 30)}">
-        <h2>标签</h2>
-        <ul class="tag-cloud tag-cloud--sidebar">
-          <li th:each="tag : ${sidebarTags.items}"
-              th:style="|--tag-color: ${tag.spec.color ?: 'var(--spimes-accent)'}|">
-            <a th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}">标签</a>
-            <small th:text="${tag.postCount}">0</small>
-          </li>
-        </ul>
-      </section>
-    </aside>
-  </div>
-</main>
-<footer class="site-footer"><halo:footer /><p>Powered by <a href="https://halo.run">Halo</a></p></footer>
-</body></html>
+<body th:style="|--spimes-accent: ${theme.config.basic.accent_color ?: '#29a9d8'}|"
+      th:classappend="${theme.config.basic.layout == 'cards' ? ' spimes-layout--cards' : ''}">
+<div class="spimes-page" th:with="primaryMenu=${menuFinder.getPrimary()}">
+  <header class="site-header">
+    <div class="site-header__top">
+      <div class="site-header__inner">
+        <a class="site-brand" th:classappend="${site.darkLogo ? ' has-dark-logo' : ''}" th:href="@{/}" aria-label="返回首页">
+          <img th:if="${site.logo}" class="site-brand__logo site-brand__logo--light" th:src="${site.logo}" th:alt="${site.title}" />
+          <img th:if="${site.darkLogo}" class="site-brand__logo site-brand__logo--dark" th:src="${site.darkLogo}" th:alt="${site.title}" />
+          <span class="site-brand__text">
+            <strong th:text="${site.title}">Spimes</strong>
+            <small th:if="${site.subtitle}" th:text="${site.subtitle}"></small>
+          </span>
+        </a>
+        <div class="site-header__actions">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle
+                  aria-label="切换深色模式" title="切换深色模式">
+            <i class="ri-moon-line" aria-hidden="true"></i>
+          </button>
+          <button class="icon-button mobile-menu-toggle" type="button" data-mobile-menu-toggle
+                  aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-navigation">
+            <i class="ri-menu-3-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="site-header__nav-wrap">
+      <nav class="primary-nav" aria-label="主导航" >
+        <div class="primary-nav__inner">
+          <a class="primary-nav__home" th:href="@{/}" aria-label="首页"><i class="ri-home-5-line" aria-hidden="true"></i></a>
+          <th:block th:if="${primaryMenu != null and !#lists.isEmpty(primaryMenu.menuItems)}">
+            <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${primaryMenu.menuItems})}"></th:block>
+          </th:block>
+          <ul class="menu-tree primary-nav__fallback" th:if="${primaryMenu == null or #lists.isEmpty(primaryMenu.menuItems)}">
+            <li><a th:href="@{${site.routes.archivesUri}}">归档</a></li>
+            <li><a th:href="@{${site.routes.categoriesUri}}">分类</a></li>
+            <li><a th:href="@{${site.routes.tagsUri}}">标签</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-navigation" id="mobile-navigation" data-mobile-navigation hidden
+         >
+      <div class="mobile-navigation__head">
+        <strong>导航菜单</strong>
+        <button class="icon-button" type="button" data-mobile-menu-close aria-label="关闭导航菜单"><i class="ri-close-line"></i></button>
+      </div>
+      <a class="mobile-navigation__home" th:href="@{/}"><i class="ri-home-5-line"></i> 首页</a>
+      <th:block th:if="${primaryMenu != null and !#lists.isEmpty(primaryMenu.menuItems)}">
+        <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${primaryMenu.menuItems})}"></th:block>
+      </th:block>
+      <ul class="menu-tree" th:if="${primaryMenu == null or #lists.isEmpty(primaryMenu.menuItems)}">
+        <li><a th:href="@{${site.routes.archivesUri}}">归档</a></li>
+        <li><a th:href="@{${site.routes.categoriesUri}}">分类</a></li>
+        <li><a th:href="@{${site.routes.tagsUri}}">标签</a></li>
+      </ul>
+    </div>
+    <button class="mobile-navigation__backdrop" type="button" data-mobile-menu-close
+            aria-label="关闭导航菜单" hidden></button>
+  </header>
+
+  <main class="site-main">
+    <div class="site-layout">
+      <section class="site-content"><th:block th:replace="${content}"></th:block></section>
+      <aside class="site-sidebar" th:if="${theme.config.features.show_sidebar}">
+        <section class="sidebar-panel sidebar-profile">
+          <div class="sidebar-profile__cover"></div>
+          <img class="sidebar-profile__logo" th:if="${site.logo}" th:src="${site.logo}" th:alt="${site.title}" />
+          <h2 th:text="${site.title}">站点名称</h2>
+          <p th:if="${site.subtitle}" th:text="${site.subtitle}"></p>
+        </section>
+
+        <section class="sidebar-panel" th:if="${theme.config.features.show_site_stats}"
+                 th:with="stats=${siteStatsFinder.getStats()}">
+          <h2 class="sidebar-title"><i class="ri-bar-chart-box-line"></i> 站点统计</h2>
+          <dl class="site-stats">
+            <div><dt>访问量</dt><dd th:text="${stats.visit}">0</dd></div>
+            <div><dt>文章</dt><dd th:text="${stats.post}">0</dd></div>
+            <div><dt>分类</dt><dd th:text="${stats.category}">0</dd></div>
+            <div><dt>评论</dt><dd th:text="${stats.comment}">0</dd></div>
+          </dl>
+        </section>
+
+        <section class="sidebar-panel" th:if="${theme.config.features.show_recent_posts}"
+                 th:with="recentPosts=${postFinder.list({page: 1, size: 5})}">
+          <h2 class="sidebar-title"><i class="ri-article-line"></i> 最近文章</h2>
+          <ol class="sidebar-recent">
+            <li th:each="item : ${recentPosts.items}">
+              <a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">文章标题</a>
+              <time th:if="${item.spec.publishTime}" th:text="${#temporals.format(item.spec.publishTime, 'MM-dd')}"></time>
+            </li>
+          </ol>
+        </section>
+
+        <section class="sidebar-panel" th:if="${theme.config.features.show_tag_cloud}"
+                 th:with="sidebarTags=${tagFinder.list(1, 24)}">
+          <h2 class="sidebar-title"><i class="ri-price-tag-3-line"></i> 热门标签</h2>
+          <ul class="tag-cloud tag-cloud--sidebar">
+            <li th:each="tag : ${sidebarTags.items}"
+                th:style="|--tag-color: ${tag.spec.color ?: 'var(--spimes-accent)'}|">
+              <a th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}">标签</a>
+              <small th:text="${tag.postCount}">0</small>
+            </li>
+          </ul>
+          <a class="sidebar-more" th:href="@{${site.routes.tagsUri}}">查看全部标签 <i class="ri-arrow-right-line"></i></a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <strong th:text="${site.title}">Spimes</strong>
+        <p th:if="${site.subtitle}" th:text="${site.subtitle}"></p>
+      </div>
+      <div class="site-footer__links"
+           th:if="${primaryMenu != null and !#lists.isEmpty(primaryMenu.menuItems)}">
+        <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${primaryMenu.menuItems})}"></th:block>
+      </div>
+      <div class="site-footer__meta">
+        <p th:if="${theme.config.footer.copyright_text}" th:text="${theme.config.footer.copyright_text}"></p>
+        <p th:unless="${theme.config.footer.copyright_text}" th:text="|© ${site.title}|"></p>
+        <p th:if="${theme.config.footer.record_number}" th:text="${theme.config.footer.record_number}"></p>
+        <halo:footer />
+        <span class="site-footer__powered">Powered by <a href="https://halo.run" target="_blank" rel="noopener noreferrer">Halo</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<nav class="mobile-bottom-nav" th:if="${theme.config.footer.mobile_bottom_nav}" aria-label="移动端快捷导航">
+  <a th:href="@{/}"><i class="ri-home-5-line"></i><span>首页</span></a>
+  <a th:href="@{${site.routes.archivesUri}}"><i class="ri-calendar-2-line"></i><span>归档</span></a>
+  <a th:href="@{${site.routes.categoriesUri}}"><i class="ri-apps-2-line"></i><span>分类</span></a>
+  <a th:href="@{${site.routes.tagsUri}}"><i class="ri-price-tag-3-line"></i><span>标签</span></a>
+</nav>
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回顶部"><i class="ri-arrow-up-line"></i></button>
+<div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+</body>
+</html>

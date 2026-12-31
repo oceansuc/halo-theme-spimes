@@ -1,0 +1,19 @@
+<ul class="menu-tree" xmlns:th="https://www.thymeleaf.org" th:fragment="tree (menuItems)">
+  <li class="menu-tree__item" th:each="menuItem : ${menuItems}"
+      th:classappend="${not #lists.isEmpty(menuItem.children) ? ' has-children' : ''}">
+    <div class="menu-tree__row">
+      <a th:href="@{${menuItem.status.href}}"
+         th:target="${menuItem.spec.target?.value}"
+         th:rel="${menuItem.spec.target?.value == '_blank' ? 'noopener noreferrer' : null}"
+         th:text="${menuItem.status.displayName}">菜单项</a>
+      <button class="submenu-toggle" type="button"
+              th:if="${not #lists.isEmpty(menuItem.children)}"
+              aria-label="展开子菜单" aria-expanded="false">
+        <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+      </button>
+    </div>
+    <th:block th:if="${not #lists.isEmpty(menuItem.children)}">
+      <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${menuItem.children})}"></th:block>
+    </th:block>
+  </li>
+</ul>

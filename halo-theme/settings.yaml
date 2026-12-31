@@ -13,15 +13,34 @@ spec:
           value: "#29a9d8"
         - $formkit: radio
           name: layout
-          label: 首页布局
+          label: 内容布局
           value: list
           options:
-            - label: 列表
+            - label: 经典双栏
               value: list
-            - label: 卡片
+            - label: 卡片网格
               value: cards
+        - $formkit: radio
+          name: post_list_style
+          label: 文章列表样式
+          value: standard
+          options:
+            - label: 标准图文
+              value: standard
+            - label: 大图展示
+              value: large
+            - label: 紧凑列表
+              value: compact
+    - group: home
+      label: 首页布局
+      formSchema:
+        - $formkit: checkbox
+          name: show_featured
+          label: 首页显示头条推荐区
+          help: 使用当前首页最新三篇文章组成轮播，并显示随后两篇侧边推荐；不依赖 Typecho 手工文章 ID。
+          value: true
     - group: features
-      label: 功能开关
+      label: 侧栏模块
       formSchema:
         - $formkit: checkbox
           name: show_sidebar
@@ -32,6 +51,14 @@ spec:
           label: 显示 Halo 原生站点统计
           value: true
         - $formkit: checkbox
+          name: show_recent_posts
+          label: 显示最近文章
+          value: true
+        - $formkit: checkbox
+          name: show_tag_cloud
+          label: 显示标签云
+          value: true
+        - $formkit: checkbox
           name: show_post_stats
           label: 显示文章阅读量、点赞数和评论数
           help: 仅展示 Halo 原生返回的统计值，不提供自定义点赞交互。
@@ -40,9 +67,20 @@ spec:
           name: show_related_posts
           label: 显示相关文章
           value: true
+    - group: footer
+      label: 页脚与移动端
+      formSchema:
+        - $formkit: text
+          name: copyright_text
+          label: 版权文字
+          placeholder: 留空时自动显示 © 站点名称
+        - $formkit: text
+          name: record_number
+          label: 备案信息
+          placeholder: 例如：ICP备xxxxxxxx号
         - $formkit: checkbox
-          name: show_tag_cloud
-          label: 侧栏显示标签云
+          name: mobile_bottom_nav
+          label: 显示移动端底部快捷导航
           value: true
     - group: seo
       label: SEO 与社交分享

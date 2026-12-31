@@ -15,8 +15,75 @@
   </th:block>
 </th:block></head>
 <th:block th:fragment="content">
-  <header class="page-heading"><h1 th:text="${site.title}">首页</h1>
-    <p th:if="${site.subtitle}" th:text="${site.subtitle}"></p>
-  </header>
-  <th:block th:replace="~{modules/post-list :: list(posts=${posts})}"></th:block>
-</th:block></html>
+  <section class="home-intro">
+    <div class="home-intro__copy">
+      <span class="eyebrow"><i class="ri-sparkling-2-line"></i> LATEST STORIES</span>
+      <h1 th:text="${site.title}">首页</h1>
+      <p th:if="${site.subtitle}" th:text="${site.subtitle}"></p>
+    </div>
+    <div class="home-intro__decoration" aria-hidden="true"><i class="ri-quill-pen-line"></i></div>
+  </section>
+
+  <nav class="home-category-nav" aria-label="文章分类"
+       th:with="homeCategories=${categoryFinder.list(1, 8)}">
+    <a class="is-current" th:href="@{/}">最新文章</a>
+    <a th:each="category : ${homeCategories.items}"
+       th:href="@{${category.status.permalink}}"
+       th:text="${category.spec.displayName}">分类</a>
+  </nav>
+
+  <section class="home-featured" th:if="${theme.config.home.show_featured and posts.page == 1 and !#lists.isEmpty(posts.items)}">
+    <div class="home-featured__main" data-featured-carousel>
+      <article class="home-featured__slide" th:each="item,iter : ${posts.items}"
+               th:if="${iter.index < 3}" th:classappend="${iter.index == 0 ? ' is-active' : ''}"
+               data-feature-slide>
+        <a class="home-featured__image" th:href="@{${item.status.permalink}}" th:if="${item.spec.cover}">
+          <img th:src="${item.spec.cover}" th:alt="${item.spec.title}" th:attr="fetchpriority=${iter.index == 0 ? 'high' : 'auto'}" />
+        </a>
+        <div class="home-featured__body">
+          <span class="eyebrow"><i class="ri-fire-line"></i> LATEST FEATURE</span>
+          <h2><a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">推荐文章</a></h2>
+          <p th:if="${item.status.excerpt}" th:text="${item.status.excerpt}">文章摘要</p>
+          <div class="post-meta">
+            <time th:if="${item.spec.publishTime}"
+                  th:text="${#temporals.format(item.spec.publishTime, 'yyyy-MM-dd')}"></time>
+            <span th:if="${item.owner != null}" th:text="${item.owner.displayName}"></span>
+          </div>
+        </div>
+      </article>
+      <div class="home-featured__controls" th:if="${posts.items.size() > 1}">
+        <div class="home-featured__dots">
+          <button type="button" th:each="item,iter : ${posts.items}" th:if="${iter.index < 3}"
+                  th:classappend="${iter.index == 0 ? ' is-active' : ''}"
+                  th:attr="aria-label=|切换到第 ${iter.index + 1} 篇推荐|,aria-pressed=${iter.index == 0}"
+                  data-feature-dot></button>
+        </div>
+        <div class="home-featured__arrows">
+          <button type="button" data-feature-prev aria-label="上一条推荐"><i class="ri-arrow-left-line"></i></button>
+          <button type="button" data-feature-next aria-label="下一条推荐"><i class="ri-arrow-right-line"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="home-featured__side">
+      <article class="home-featured__mini" th:each="item,iter : ${posts.items}"
+               th:if="${iter.index > 2 and iter.index < 5}">
+        <a class="home-featured__mini-image" th:if="${item.spec.cover}" th:href="@{${item.status.permalink}}">
+          <img loading="lazy" th:src="${item.spec.cover}" th:alt="${item.spec.title}" />
+        </a>
+        <div>
+          <span class="eyebrow">RECENT</span>
+          <h3><a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">文章标题</a></h3>
+          <time th:if="${item.spec.publishTime}"
+                th:text="${#temporals.format(item.spec.publishTime, 'MM-dd')}"></time>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <div><span class="eyebrow">DISCOVER</span><h2>最新文章</h2></div>
+    <span class="section-heading__note">持续更新 · 值得阅读</span>
+  </div>
+  <th:block th:replace="~{modules/post-list :: list(posts=${posts}, skipFeatured=${theme.config.home.show_featured})}"></th:block>
+</th:block>
+</html>
