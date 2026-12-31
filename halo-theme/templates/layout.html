@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title th:if="${head == null}" th:text="${site.title}">Spimes</title>
   <th:block th:replace="${head}" th:if="${head != null}"></th:block>
+  <link rel="stylesheet" th:href="@{/assets/spimes-original/src/css/Remix/remixicon.css}" />
   <link rel="stylesheet" th:href="@{/assets/css/spimes.css}" />
   <script defer th:src="@{/assets/js/spimes.js}"></script>
 </head>
