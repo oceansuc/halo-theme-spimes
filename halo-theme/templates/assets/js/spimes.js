@@ -23,7 +23,7 @@
           area.style.left = "-9999px";
           document.body.appendChild(area);
           area.select();
-          const copied = document.execCommand("copy");
+          const copied = document.execCommand ? document.execCommand("copy") : false;
           area.remove();
           button.textContent = copied ? "已复制" : "复制失败";
         }
