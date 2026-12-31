@@ -8,10 +8,17 @@
 <th:block th:fragment="content">
   <article class="article">
     <header class="article-header"><h1 th:text="${post.spec.title}">文章标题</h1>
-      <p class="article-meta"><time th:if="${post.spec.publishTime}" th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd HH:mm')}"></time></p>
+      <p class="article-meta">
+        <time th:if="${post.spec.publishTime}" th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd HH:mm')}"></time>
+      </p>
       <img class="article-cover" th:if="${post.spec.cover}" th:src="${post.spec.cover}" th:alt="${post.spec.title}" />
+      <dl class="article-stats" th:if="${theme.config.features.show_post_stats and post.stats != null}">
+        <div th:if="${post.stats.visit != null}"><dt>阅读</dt><dd th:text="${post.stats.visit}">0</dd></div>
+        <div th:if="${post.stats.upvote != null}"><dt>点赞</dt><dd th:text="${post.stats.upvote}">0</dd></div>
+        <div th:if="${post.stats.comment != null}"><dt>评论</dt><dd th:text="${post.stats.comment}">0</dd></div>
+      </dl>
     </header>
-    <div class="article-content" th:utext="${post.content.content}"></div>
+    <div class="article-content halo-content" th:utext="${post.content.content}"></div>
   </article>
   <section class="comment-section" th:if="${haloCommentEnabled}">
     <halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" />
