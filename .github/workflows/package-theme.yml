@@ -37,3 +37,5 @@ jobs:
           path: dist/theme-spimes-*.zip
           if-no-files-found: error
           retention-days: 14
+
+# Package builds are attached to the feature branch push.
