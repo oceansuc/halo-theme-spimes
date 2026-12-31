@@ -2,16 +2,16 @@
 <html xmlns:th="https://www.thymeleaf.org"
       th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
 <head><th:block th:fragment="head">
-  <title th:text="|全部标签 - \u0024{site.title}|">全部标签</title>
+  <title th:text="|全部标签 - ${site.title}|">全部标签</title>
 </th:block></head>
 <th:block th:fragment="content">
   <header class="page-heading"><h1>全部标签</h1></header>
   <ul class="tag-cloud">
-    <li th:each="tag : \u0024{tags}"
-        th:classappend="\u0024{tag.postCount >= 10 ? ' tag-cloud__item--large' : (tag.postCount >= 5 ? ' tag-cloud__item--medium' : '')}"
-        th:style="|--tag-color: \u0024{tag.spec.color ?: 'var(--spimes-accent)'}|">
-      <a th:href="@{\u0024{tag.status.permalink}}" th:text="\u0024{tag.spec.displayName}">标签</a>
-      <small th:text="\u0024{tag.postCount}" th:title="|\u0024{tag.postCount} 篇文章|">0</small>
+    <li th:each="tag : ${tags}"
+        th:classappend="${tag.postCount >= 10 ? ' tag-cloud__item--large' : (tag.postCount >= 5 ? ' tag-cloud__item--medium' : '')}"
+        th:style="|--tag-color: ${tag.spec.color ?: 'var(--spimes-accent)'}|">
+      <a th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}">标签</a>
+      <small th:text="${tag.postCount}" th:title="|${tag.postCount} 篇文章|">0</small>
     </li>
   </ul>
 </th:block></html>
