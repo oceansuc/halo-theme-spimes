@@ -8,10 +8,9 @@
   <title th:if="${head == null}" th:text="${site.title}">Spimes</title>
   <th:block th:replace="${head}" th:if="${head != null}"></th:block>
   <link rel="stylesheet" th:href="@{/assets/css/spimes.css}" />
-  <style th:inline="css">:root{--spimes-accent:[[ ${theme.config.basic.accent_color ?: '#29a9d8'} ]]}</style>
   <script defer th:src="@{/assets/js/spimes.js}"></script>
 </head>
-<body>
+<body th:style="|--spimes-accent: ${theme.config.basic.accent_color ?: '#29a9d8'}|">
 <header class="site-header"><div class="site-header__inner">
   <a class="site-brand" th:href="@{/}">
     <img th:if="${theme.config.basic.logo_url}" th:src="${theme.config.basic.logo_url}" alt="" />
