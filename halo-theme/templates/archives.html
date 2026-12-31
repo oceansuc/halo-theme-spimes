@@ -1,4 +1,20 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head = null, content = ~{::content})}">
-<th:block th:fragment="content"><header class="page-heading"><h1>文章归档</h1></header>
-<th:block th:replace="~{modules/post-list :: list(posts=${posts})}"></th:block></th:block></html>
+<th:block th:fragment="content">
+  <header class="page-heading"><h1>文章归档</h1></header>
+  <section class="archive-year" th:each="archive : ${archives.items}">
+    <h2 th:text="${archive.year}">年份</h2>
+    <div class="archive-month" th:each="month : ${archive.months}">
+      <h3 th:text="${month.month}">月份</h3>
+      <ul><li th:each="post : ${month.posts}">
+        <time th:if="${post.spec.publishTime}" th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'MM-dd')}"></time>
+        <a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">文章标题</a>
+      </li></ul>
+    </div>
+  </section>
+  <nav class="pagination" aria-label="分页">
+    <a th:if="${archives.hasPrevious()}" th:href="@{${archives.prevUrl}}">上一页</a>
+    <span th:text="${archives.page + ' / ' + archives.totalPages}"></span>
+    <a th:if="${archives.hasNext()}" th:href="@{${archives.nextUrl}}">下一页</a>
+  </nav>
+</th:block></html>
