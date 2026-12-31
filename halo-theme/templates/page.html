@@ -1,8 +1,26 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org"
       th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
-<head><th:block th:fragment="head"><title th:text="${singlePage.spec.title + ' - ' + site.title}">页面</title></th:block></head>
+<head><th:block th:fragment="head">
+  <title th:text="|\u0024{singlePage.spec.title} - \u0024{site.title}|">页面 - 站点</title>
+  <th:block th:if="\u0024{theme.config.seo.enable_metadata}">
+    <link rel="canonical" th:href="\u0024{site.url + singlePage.status.permalink}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" th:content="\u0024{singlePage.spec.title}" />
+    <meta property="og:url" th:content="\u0024{site.url + singlePage.status.permalink}" />
+    <meta property="og:description" th:content="\u0024{singlePage.status.excerpt}" />
+    <meta th:if="\u0024{singlePage.spec.cover ?: site.logo}" property="og:image" th:content="\u0024{singlePage.spec.cover ?: site.logo}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" th:content="\u0024{singlePage.spec.title}" />
+    <meta name="twitter:description" th:content="\u0024{singlePage.status.excerpt}" />
+    <meta th:if="\u0024{singlePage.spec.cover ?: site.logo}" name="twitter:image" th:content="\u0024{singlePage.spec.cover ?: site.logo}" />
+  </th:block>
+</th:block></head>
 <th:block th:fragment="content"><article class="article">
-  <header class="article-header"><h1 th:text="${singlePage.spec.title}">页面标题</h1></header>
-  <div class="article-content" th:utext="${singlePage.content.content}"></div>
-</article></th:block></html>
+  <header class="article-header"><h1 th:text="\u0024{singlePage.spec.title}">页面标题</h1></header>
+  <div class="article-content halo-content" th:utext="\u0024{singlePage.content.content}"></div>
+</article>
+<section class="comment-section" th:if="\u0024{haloCommentEnabled and singlePage.spec.allowComment}">
+  <halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=\u0024{singlePage.metadata.name}" />
+</section>
+</th:block></html>
