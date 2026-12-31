@@ -40,6 +40,10 @@ spec:
           name: show_related_posts
           label: 显示相关文章
           value: true
+        - $formkit: checkbox
+          name: show_tag_cloud
+          label: 侧栏显示标签云
+          value: true
     - group: seo
       label: SEO 与社交分享
       formSchema:
