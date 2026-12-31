@@ -1,0 +1,40 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: theme-spimes-setting
+spec:
+  forms:
+    - group: basic
+      label: 基础设置
+      formSchema:
+        - $formkit: text
+          name: logo_url
+          label: Logo 地址
+        - $formkit: text
+          name: subtitle
+          label: 首页副标题
+        - $formkit: color
+          name: accent_color
+          label: 强调色
+          value: "#29a9d8"
+        - $formkit: radio
+          name: layout
+          label: 首页布局
+          value: list
+          options:
+            - label: 列表
+              value: list
+            - label: 卡片
+              value: cards
+    - group: features
+      label: 功能开关
+      formSchema:
+        - $formkit: checkbox
+          name: show_sidebar
+          label: 显示侧栏
+          value: true
+        - $formkit: checkbox
+          name: enable_music
+          label: 启用音乐播放器
+          help: 播放器尚未接入；启用此项目前不会加载旧脚本。
+          value: false
