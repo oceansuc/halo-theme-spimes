@@ -12,7 +12,7 @@ fi
 
 mkdir -p "$DEST/src"
 cp -a "$SOURCE/style.css" "$DEST/style.css"
-for directory in css js images icon; do
+for directory in css js images icon owo; do
   if [[ -d "$SOURCE/src/$directory" ]]; then
     cp -a "$SOURCE/src/$directory" "$DEST/src/"
   fi
@@ -20,7 +20,7 @@ done
 
 echo "静态资源归档完成：$DEST"
 echo "文件统计："
-for directory in style.css src/css src/js src/images src/icon; do
+for directory in style.css src/css src/js src/images src/icon src/owo; do
   target="$DEST/$directory"
   if [[ -d "$target" ]]; then
     printf '%-12s %s files\n' "$directory" "$(find "$target" -type f | wc -l | tr -d ' ')"
