@@ -1,0 +1,17 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: theme-spimes
+spec:
+  displayName: Spimes for Halo
+  author:
+    name: Spimes
+    website: "https://github.com/oceansuc"
+  description: Spimes X6.0 theme migration for Halo Pro 2.28.1
+  homepage: "https://github.com/oceansuc/halo-theme-spimes"
+  repo: "https://github.com/oceansuc/halo-theme-spimes"
+  issues: "https://github.com/oceansuc/halo-theme-spimes/issues"
+  settingName: theme-spimes-setting
+  configMapName: theme-spimes-configMap
+  version: 0.1.0-alpha
+  requires: ">=2.28.1"
