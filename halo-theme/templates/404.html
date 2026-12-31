@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org"
       th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
 <head><th:block th:fragment="head">
-  <title th:text="|页面不存在 - \u0024{site.title}|">页面不存在</title>
+  <title th:text="|页面不存在 - ${site.title}|">页面不存在</title>
   <meta name="robots" content="noindex" />
 </th:block></head>
 <th:block th:fragment="content"><section class="not-found"><p class="not-found__code">404</p>
