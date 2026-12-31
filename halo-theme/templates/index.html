@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = null, content = ~{::content})}">
+<th:block th:fragment="content">
+  <header class="page-heading"><h1 th:text="${site.title}">首页</h1>
+    <p th:if="${theme.config.basic.subtitle}" th:text="${theme.config.basic.subtitle}"></p>
+  </header>
+  <th:block th:replace="~{modules/post-list :: list(posts=${posts})}"></th:block>
+</th:block></html>
