@@ -3,7 +3,7 @@
       th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
 <head><th:block th:fragment="head">
   <title th:text="${post.spec.title + ' - ' + site.title}">文章</title>
-  <meta name="description" th:content="${post.spec.excerpt}" />
+  <meta name="description" th:content="${post.status.excerpt}" />
 </th:block></head>
 <th:block th:fragment="content">
   <article class="article">
