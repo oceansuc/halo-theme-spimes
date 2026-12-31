@@ -2,14 +2,5 @@
 <html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head = null, content = ~{::content})}">
 <th:block th:fragment="content">
   <header class="page-heading"><h1>全部分类</h1></header>
-  <ul class="category-tree">
-    <li th:each="category : ${categories}">
-      <a th:href="@{${category.status.permalink}}" th:text="${category.spec.displayName}">分类</a>
-      <ul th:if="${not #lists.isEmpty(category.children)}">
-        <li th:each="child : ${category.children}">
-          <a th:href="@{${child.status.permalink}}" th:text="${child.spec.displayName}">子分类</a>
-        </li>
-      </ul>
-    </li>
-  </ul>
+  <th:block th:replace="~{modules/category-tree :: tree(categories=${categories})}"></th:block>
 </th:block></html>
