@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<head><th:block th:fragment="head">
+  <title th:text="${post.spec.title + ' - ' + site.title}">文章</title>
+  <meta name="description" th:content="${post.spec.excerpt}" />
+</th:block></head>
+<th:block th:fragment="content">
+  <article class="article">
+    <header class="article-header"><h1 th:text="${post.spec.title}">文章标题</h1>
+      <p class="article-meta"><time th:if="${post.spec.publishTime}" th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd HH:mm')}"></time></p>
+      <img class="article-cover" th:if="${post.spec.cover}" th:src="${post.spec.cover}" th:alt="${post.spec.title}" />
+    </header>
+    <div class="article-content" th:utext="${post.content.content}"></div>
+  </article>
+</th:block></html>
