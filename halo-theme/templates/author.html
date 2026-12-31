@@ -1,4 +1,26 @@
 <!DOCTYPE html>
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head = null, content = ~{::content})}">
-<th:block th:fragment="content"><header class="page-heading"><h1 th:text="${author.spec.displayName}">作者</h1></header>
-<th:block th:replace="~{modules/post-list :: list(posts=${posts})}"></th:block></th:block></html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<head><th:block th:fragment="head">
+  <title th:text="|\u0024{author.spec.displayName} - \u0024{site.title}|">作者 - 站点</title>
+  <th:block th:if="\u0024{theme.config.seo.enable_metadata}">
+    <link rel="canonical" th:href="\u0024{author.permalink}" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" th:content="\u0024{author.spec.displayName}" />
+    <meta property="og:url" th:content="\u0024{author.permalink}" />
+    <meta property="og:description" th:content="\u0024{author.spec.bio}" />
+    <meta th:if="\u0024{author.spec.avatar}" property="og:image" th:content="\u0024{author.spec.avatar}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" th:content="\u0024{author.spec.displayName}" />
+    <meta name="twitter:description" th:content="\u0024{author.spec.bio}" />
+    <meta th:if="\u0024{author.spec.avatar}" name="twitter:image" th:content="\u0024{author.spec.avatar}" />
+  </th:block>
+</th:block></head>
+<th:block th:fragment="content">
+  <header class="page-heading author-heading">
+    <img th:if="\u0024{author.spec.avatar}" th:src="\u0024{author.spec.avatar}" th:alt="\u0024{author.spec.displayName}" />
+    <h1 th:text="\u0024{author.spec.displayName}">作者</h1>
+    <p th:if="\u0024{author.spec.bio}" th:text="\u0024{author.spec.bio}"></p>
+  </header>
+  <th:block th:replace="~{modules/post-list :: list(posts=\u0024{posts})}"></th:block>
+</th:block></html>
