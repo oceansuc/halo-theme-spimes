@@ -22,5 +22,5 @@
     <h1 th:text="${author.spec.displayName}">作者</h1>
     <p th:if="${author.spec.bio}" th:text="${author.spec.bio}"></p>
   </header>
-  <th:block th:replace="~{modules/post-list :: list(posts=${posts})}"></th:block>
+  <th:block th:replace="~{modules/post-list :: list(posts=${posts}, skipFeatured=false)}"></th:block>
 </th:block></html>
