@@ -20,3 +20,5 @@
 /* 原生前端增强：代码复制与图片灯箱 */
 .halo-content pre{position:relative;padding-top:44px}.spimes-copy-code{position:absolute;top:8px;right:8px;padding:4px 10px;border:1px solid #59616d;border-radius:6px;background:#343b46;color:#fff;font:inherit;font-size:.78rem;cursor:pointer}.spimes-copy-code:hover{background:var(--spimes-accent);border-color:var(--spimes-accent)}.halo-content img{cursor:zoom-in}.spimes-lightbox{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.88);cursor:zoom-out}.spimes-lightbox img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:default}
 .tag-cloud--sidebar{gap:7px}.tag-cloud--sidebar li{padding:4px 8px;font-size:.82rem}.tag-cloud--sidebar small{font-size:.72rem}
+
+.site-brand picture{display:inline-flex;align-items:center}.site-brand picture img{display:block}
