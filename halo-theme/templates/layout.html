@@ -27,6 +27,16 @@
     <section class="site-content"><th:block th:replace="${content}"></th:block></section>
     <aside class="site-sidebar" th:if="${theme.config.features.show_sidebar}">
       <section class="sidebar-panel"><h2>站点信息</h2><p th:text="${site.title}">站点标题</p></section>
+      <section class="sidebar-panel" th:if="${theme.config.features.show_site_stats}"
+               th:with="stats=${siteStatsFinder.getStats()}">
+        <h2>站点统计</h2>
+        <dl class="site-stats">
+          <div><dt>访问量</dt><dd th:text="${stats.visit}">0</dd></div>
+          <div><dt>文章</dt><dd th:text="${stats.post}">0</dd></div>
+          <div><dt>分类</dt><dd th:text="${stats.category}">0</dd></div>
+          <div><dt>评论</dt><dd th:text="${stats.comment}">0</dd></div>
+        </dl>
+      </section>
     </aside>
   </div>
 </main>
