@@ -37,6 +37,17 @@
           <div><dt>评论</dt><dd th:text="${stats.comment}">0</dd></div>
         </dl>
       </section>
+      <section class="sidebar-panel" th:if="${theme.config.features.show_tag_cloud}"
+               th:with="sidebarTags=${tagFinder.list(1, 30)}">
+        <h2>标签</h2>
+        <ul class="tag-cloud tag-cloud--sidebar">
+          <li th:each="tag : ${sidebarTags.items}"
+              th:style="|--tag-color: ${tag.spec.color ?: 'var(--spimes-accent)'}|">
+            <a th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}">标签</a>
+            <small th:text="${tag.postCount}">0</small>
+          </li>
+        </ul>
+      </section>
     </aside>
   </div>
 </main>
